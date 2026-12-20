@@ -1,9 +1,9 @@
 <?php
 require __DIR__ . '/config.php';
 
-use App\Database;
+use App\Kamar;
 
-$kamar = Database::all("SELECT * FROM kamar WHERE status = 'kosong' ORDER BY nomor_kamar");
+$kamar = Kamar::kosong();
 $tipe = array_values(array_unique(array_column($kamar, 'tipe')));
 $judul = 'Hunian Nyaman untuk Masa Depanmu';
 $area = 'publik';
@@ -38,8 +38,8 @@ require __DIR__ . '/includes/header.php';
             </div>
             <?php if (count($tipe) > 1): ?>
                 <div class="chips" id="filter-tipe">
-                    <button class="chip active" data-tipe="semua">Semua</button>
-                    <?php foreach ($tipe as $t): ?><button class="chip" data-tipe="<?= e($t) ?>"><?= e($t) ?></button><?php endforeach; ?>
+                    <button class="chip active" type="button" data-tipe="semua">Semua</button>
+                    <?php foreach ($tipe as $t): ?><button class="chip" type="button" data-tipe="<?= e($t) ?>"><?= e($t) ?></button><?php endforeach; ?>
                 </div>
             <?php endif; ?>
         </div>
@@ -49,7 +49,7 @@ require __DIR__ . '/includes/header.php';
         <div class="grid grid-3" id="daftar-kamar">
             <?php foreach ($kamar as $k): ?>
                 <article class="card room-card" data-tipe="<?= e($k['tipe']) ?>">
-                    <img src="<?= url($k['foto']) ?>" alt="Kamar <?= e($k['nomor_kamar']) ?>" loading="lazy">
+                    <?php if (!empty($k['foto'])): ?><img src="<?= url($k['foto']) ?>" alt="Kamar <?= e($k['nomor_kamar']) ?>" loading="lazy"><?php endif; ?>
                     <div class="room-body">
                         <div class="row-between">
                             <h3>Kamar <?= e($k['nomor_kamar']) ?></h3>
@@ -64,14 +64,14 @@ require __DIR__ . '/includes/header.php';
     </section>
 
     <section class="cta" id="kontak">
-        <img class="cta-art" src="<?= url('assets/img/cta-house.svg') ?>" alt="">
+        <img class="cta-art" src="<?= url('assets/img/cta-house.png') ?>" alt="">
         <div>
             <h2>Masih ada pertanyaan?</h2>
             <p>Hubungi pemilik kos untuk melihat kamar langsung atau menanyakan ketersediaan.</p>
-            <p class="cta-info"><i data-lucide="map-pin"></i> Jl. Ketintang Barat No. 27, Surabaya</p>
-            <p class="cta-info"><i data-lucide="phone"></i> 0812-3456-7000 (Abah Andung)</p>
+            <p class="cta-info"><i data-lucide="map-pin"></i> <?= e(KONTAK_ALAMAT) ?></p>
+            <p class="cta-info"><i data-lucide="phone"></i> <?= e(KONTAK_TELEPON) ?> (<?= e(KONTAK_NAMA) ?>)</p>
         </div>
-        <a class="btn btn-cream" href="https://wa.me/6289666534469" target="_blank" rel="noopener">Hubungi Kami</a>
+        <a class="btn btn-cream" href="https://wa.me/<?= e(KONTAK_WA) ?>" target="_blank" rel="noopener">Hubungi Kami</a>
     </section>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>
