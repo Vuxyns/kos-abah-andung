@@ -1,0 +1,11 @@
+Options -Indexes
+
+# Larang eksekusi skrip dan konten aktif di folder unggahan
+
+<FilesMatch "\.(php|php5|php7|php8|phtml|phar|cgi|pl|py|sh|svg|html|htm|js)$">
+Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
