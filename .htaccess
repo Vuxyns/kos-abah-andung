@@ -1,0 +1,5 @@
+Options -Indexes
+
+<FilesMatch "^(config\.php|composer\.(json|lock)|\.gitignore|README\.md)$">
+    Require all denied
+</FilesMatch>

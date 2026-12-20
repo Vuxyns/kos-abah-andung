@@ -1,0 +1,5 @@
+vendor/
+uploads/bukti/*
+!uploads/bukti/.gitkeep
+uploads/keluhan/*
+!uploads/keluhan/.gitkeep
