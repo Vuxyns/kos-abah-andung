@@ -2,14 +2,19 @@
 require __DIR__ . '/../config.php';
 
 $user = App\Auth::require('penghuni');
+$fasilitas = array_filter(array_map('trim', explode(',', (string) ($user['fasilitas'] ?? ''))));
 $judul = 'Info Kamar';
 $area = 'penghuni';
 require __DIR__ . '/../includes/header.php';
 ?>
-<div class="page-head"><div><h1>Info Kamar</h1></div></div>
+<div class="page-head">
+    <div>
+        <h1>Info Kamar</h1>
+    </div>
+</div>
 <section class="card kamar-detail">
     <div class="foto">
-        <img src="<?= url($user['foto']) ?>" alt="Kamar <?= e($user['nomor_kamar']) ?>">
+        <?php if (!empty($user['foto'])): ?><img src="<?= url($user['foto']) ?>" alt="Kamar <?= e($user['nomor_kamar']) ?>"><?php endif; ?>
         <div class="aturan">
             <h3>Aturan kamar</h3>
             <ul class="checks">
@@ -25,8 +30,8 @@ require __DIR__ . '/../includes/header.php';
         <p class="price"><?= rupiah($user['harga_sewa']) ?> <small>/ bulan</small></p>
         <h3>Fasilitas</h3>
         <div class="fasilitas">
-            <?php foreach (explode(',', $user['fasilitas']) as $f): $f = trim($f); ?>
-            <div><span class="item-ico"><i data-lucide="<?= ikon_fasilitas($f) ?>"></i></span><?= e($f) ?></div>
+            <?php foreach ($fasilitas as $f): ?>
+                <div><span class="item-ico"><i data-lucide="<?= ikon_fasilitas($f) ?>"></i></span><?= e($f) ?></div>
             <?php endforeach; ?>
         </div>
         <h3>Deskripsi</h3>
