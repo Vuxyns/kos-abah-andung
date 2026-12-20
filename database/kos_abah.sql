@@ -98,18 +98,18 @@ INSERT INTO users (id_user,nama,email,password_hash,role) VALUES
 
 -- Kamar
 INSERT INTO kamar (id_kamar,nomor_kamar,tipe,harga_sewa,kapasitas,fasilitas,foto,status) VALUES
-(1,'A-01','Reguler',750000,1,'WiFi, Kasur, Meja belajar, Lemari, Kamar mandi luar, Kipas angin','assets/img/kamar-reguler.jpg','kosong'),
-(2,'A-02','Reguler',750000,1,'WiFi, Kasur, Meja belajar, Lemari, Kamar mandi luar, Kipas angin','assets/img/kamar-reguler.jpg','kosong'),
-(3,'A-03','Deluxe',850000,1,'WiFi, AC, Kamar mandi dalam, Kasur, Meja belajar, Lemari','assets/img/kamar-deluxe.jpg','terisi'),
-(4,'A-04','Reguler',750000,1,'WiFi, Kasur, Meja belajar, Lemari, Kamar mandi luar, Kipas angin','assets/img/kamar-reguler.jpg','terisi'),
-(5,'A-05','Premium',800000,1,'WiFi, Kasur, Meja belajar, Lemari, Kamar mandi dalam, Kipas angin','assets/img/kamar-premium.jpg','terisi'),
-(6,'A-06','Deluxe',850000,1,'WiFi, AC, Kamar mandi dalam, Kasur, Meja belajar, Lemari','assets/img/kamar-deluxe.jpg','terisi'),
-(7,'B-01','Premium',800000,1,'WiFi, Kasur, Meja belajar, Lemari, Kamar mandi dalam, Kipas angin','assets/img/kamar-premium.jpg','kosong'),
-(8,'B-02','Reguler',750000,1,'WiFi, Kasur, Meja belajar, Lemari, Kamar mandi luar, Kipas angin','assets/img/kamar-reguler.jpg','terisi'),
-(9,'B-03','Premium',800000,1,'WiFi, Kasur, Meja belajar, Lemari, Kamar mandi dalam, Kipas angin','assets/img/kamar-premium.jpg','terisi'),
-(10,'B-04','Deluxe',850000,1,'WiFi, AC, Kamar mandi dalam, Kasur, Meja belajar, Lemari','assets/img/kamar-deluxe.jpg','terisi'),
-(11,'B-05','Reguler',750000,1,'WiFi, Kasur, Meja belajar, Lemari, Kamar mandi luar, Kipas angin','assets/img/kamar-reguler.jpg','kosong'),
-(12,'B-06','Premium',800000,1,'WiFi, Kasur, Meja belajar, Lemari, Kamar mandi dalam, Kipas angin','assets/img/kamar-premium.jpg','terisi');
+(1,'A-01','Reguler',750000,1,'WiFi, AC, TV, Kipas angin, Kasur, Meja belajar, Lemari, Kamar mandi luar','assets/img/kamar-reguler.jpeg','kosong'),
+(2,'A-02','Reguler',750000,1,'WiFi, AC, TV, Kipas angin, Kasur, Meja belajar, Lemari, Kamar mandi luar','assets/img/kamar-reguler.jpeg','kosong'),
+(3,'A-03','Deluxe',850000,1,'WiFi, AC, TV, Kamar mandi dalam, Kasur, Meja belajar, Lemari','assets/img/kamar-deluxe.jpeg','terisi'),
+(4,'A-04','Reguler',750000,1,'WiFi, AC, TV, Kipas angin, Kasur, Meja belajar, Lemari, Kamar mandi luar','assets/img/kamar-reguler.jpeg','terisi'),
+(5,'A-05','Premium',800000,1,'WiFi, AC, TV, Kasur, Meja belajar, Lemari, Kamar mandi dalam','assets/img/kamar-premium.jpeg','terisi'),
+(6,'A-06','Deluxe',850000,1,'WiFi, AC, TV, Kamar mandi dalam, Kasur, Meja belajar, Lemari','assets/img/kamar-deluxe.jpeg','terisi'),
+(7,'B-01','Premium',800000,1,'WiFi, AC, TV, Kasur, Meja belajar, Lemari, Kamar mandi dalam','assets/img/kamar-premium.jpeg','kosong'),
+(8,'B-02','Reguler',750000,1,'WiFi, AC, TV, Kipas angin, Kasur, Meja belajar, Lemari, Kamar mandi luar','assets/img/kamar-reguler.jpeg','terisi'),
+(9,'B-03','Premium',800000,1,'WiFi, AC, TV, Kasur, Meja belajar, Lemari, Kamar mandi dalam','assets/img/kamar-premium.jpeg','terisi'),
+(10,'B-04','Deluxe',850000,1,'WiFi, AC, TV, Kamar mandi dalam, Kasur, Meja belajar, Lemari','assets/img/kamar-deluxe.jpeg','terisi'),
+(11,'B-05','Reguler',750000,1,'WiFi, AC, TV, Kipas angin, Kasur, Meja belajar, Lemari, Kamar mandi luar','assets/img/kamar-reguler.jpeg','kosong'),
+(12,'B-06','Premium',800000,1,'WiFi, AC, TV, Kasur, Meja belajar, Lemari, Kamar mandi dalam','assets/img/kamar-premium.jpeg','terisi');
 
 -- Penghuni (9 baris: 8 aktif, 1 nonaktif sebagai riwayat)
 INSERT INTO penghuni (id_penghuni,id_user,id_kamar,nik,no_hp,tgl_masuk,tgl_keluar,status) VALUES
@@ -205,7 +205,7 @@ INSERT INTO pembayaran (id_pembayaran,id_tagihan,id_verifikator,tgl_bayar,nomina
 (4,5,1,'2026-09-06',750000,'transfer',NULL,'valid'),
 (5,6,1,'2026-10-02',750000,'transfer',NULL,'valid'),
 (6,7,1,'2026-11-03',750000,'transfer',NULL,'valid'),
-(7,8,NULL,'2026-12-16',750000,'transfer','uploads/bukti/contoh-bukti.svg','menunggu'),
+(7,8,NULL,'2026-12-16',750000,'transfer',NULL,'menunggu'),
 (8,9,1,'2026-09-07',800000,'transfer',NULL,'valid'),
 (9,10,1,'2026-10-03',800000,'transfer',NULL,'valid'),
 (10,11,1,'2026-11-04',800000,'transfer',NULL,'valid'),
